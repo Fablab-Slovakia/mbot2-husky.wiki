@@ -1,0 +1,74 @@
+Welcome to the mbot2-husky wiki!
+
+prepojenie mbot2 s Huskylens
+Zadania: 
+
+1. - Spojenie Huskylens a mBot2 cez zbernicu UART 
+
+2. - Záloha firmware ESP32/mBot2, preprogramovanie 
+
+ 
+
+Riešenia: 
+
+ 
+
+Dokumentácia k protokolu komunikácie s Huskylens cez zbernicu I2C (resp. RS-232/TTL RS-232/U(S)ART 
+
+https://github.com/HuskyLens/HUSKYLENSArduino/blob/master/HUSKYLENS%20Protocol.md 
+
+Knižnica pre Arduino IDE, resp. C/C++ 
+
+https://github.com/HuskyLens/HUSKYLENSArduino/blob/master/HUSKYLENS%20Arduino%20API.md 
+
+ 
+
+Stiahneme Python najnovšej verzie (v čase písania 3.12.4), ideálne pre všetkých používateľov s administrátorskými privilégiami - nastavenie cez menu rozšírené možnosti na začiatku inštalácie - https://www.python.org/downloads/ 
+
+Otvoríme si príkazový riadok CMD (v prípade inštalácie pre všetkých užívateľov/administrátorské privilégiá otvoríme riadok CMD ako administrátor) a zadáme najskôr príkazy postupne: 
+
+pip3 install --upgrade pip 
+
+pip3 install setuptools 
+
+pip3 install esptool 
+
+Týmto sme dosiahli inštaláciu nástrojov na nahrávanie kódu do mikrokontroléra ESP32, ktorý je srdcom robota mBot2 
+
+Mikrokontrolér ESP32 pochádza od firmy Espressif, ktorá zároveň vyvinula nástroj esptool, ktorým tento mikrokontrolér aj programujeme 
+
+Základné príkazy: 
+
+Zistenie parametrov mikrokontroléra: 
+
+esptool.py flash_id 
+
+Prinavráti okrem iného aj veľkosť pamäte Flash pripojenej k mikrokontroléru 
+
+Stiahnutie kódu v pamäti Flash : 
+
+esptool.py -p PORT -b 921600 read_flash 0 ALL flash_contents.bin 
+
+Namiesto poľa PORT sa zadá port na ktorom je pripojené zariadenie, ktoré programupoužívame (v prípade OS Windows COMx, v prípade OS Linux /dev/ttyUSBx) 
+
+Číslo za prepínačom -b je rýchlosť komunikácie v baudoch (pre ESP32 je vhodná rýchlosť 921600) 
+
+Slovo za rýchlosťou komunikácie je príkaz čítania 
+
+Za ním nasleduje počiatočná adresa od ktorej chceme čítať pamäť Flash, po nej koncová adresa alebo slovo ALL, teda automatická detekcia veľkosti a teda koncovej adresy pamäte Flash 
+
+Za adresami nasleduje už len názov súboru, do ktorého bude uložený obsah pamäte Flash v podobe čistých binárnych dát 
+
+ Zápis čistých binárnych dát do pamäte Flash: 
+
+esptool.py -p PORT -b 921600 write_flash 0 flash-contents.bin 
+
+Namiesto poľa PORT prislúcha podobne ako v príkaze čítania port zariadenia, ktoré používame 
+
+Za ním nasleduje rýchlosť, obdobne ako pri čítaní 
+
+Za tým príkaz zapisovania 
+
+Za ním začiatočná adresa, od ktorej sa bude zapisovať 
+
+A na koniec názov súboru, ktorý obsahuje čisté binárne dáta, ktoré sa zapíšu do pamäte Flash 
